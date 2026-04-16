@@ -1,0 +1,102 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #000;
+    font-family: sans-serif;
+}
+
+body.on{
+    background: radial-gradient(#555, #111);
+}
+
+.light{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wire{
+    position: absolute;
+    left: calc(50% - 2px);
+    bottom: 50%;
+    height: 60vh;
+    width: 4px;
+    background: #111;
+    z-index: 1;
+}
+
+.bulb{
+    position: relative;
+    height: 100px;
+    width: 100px;
+    z-index: 2;
+}
+
+.bulb i{
+    font-size: 5rem;
+    color: #444;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(180deg);
+
+    transition: 0.3s;
+}
+
+body.on .bulb i{
+    color: #ffd700;
+
+    text-shadow:
+        0 0 20px #ffd700,
+        0 0 40px #ffd700,
+        0 0 60px #ffd700,
+        0 0 80px #ffd700;
+}
+
+.switch{
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    width: 55px;
+    height: 55px;
+
+    background: #ccc;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+
+    transition: 0.2s;
+}
+
+.switch i{
+    font-size: 1.3rem;
+}
+
+body.on .switch{
+    background: #4caf50;
+    color: white;
+}
+
+.switch:hover{
+    transform: scale(1.08);
+}
